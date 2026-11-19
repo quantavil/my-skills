@@ -20,14 +20,13 @@ To add, remove or retier a bundle, edit `bundles.json`, then run `sync` (for a n
 | Bundle | Tier | Skills | Source | Use for |
 | --- | --- | --- | --- | --- |
 | `agent-browser` | core | 10 | [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | browser automation with the agent-browser CLI: open sites, fill forms, click, screenshot, scrape, test web apps, and drive Electron apps, Slack and cloud browsers |
+| `egm` | core | 8 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | specifications and design reviews with the Elephant-Goldfish Model: brainstorming, drafting, multi-agent reviews, drift reporting, and iterative refinement |
 | `humanizer` | core | 1 | [blader/humanizer](https://github.com/blader/humanizer) | rewriting AI-sounding prose |
 | `i-have-adhd` | core | 1 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | ADHD-friendly output mode (/i-have-adhd) |
 | `modern-web-guidance` | core | 2 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern web platform best practices: HTML/CSS, UI components, accessibility, CWV, and Chrome extensions |
-| `superpowers` | core | 15 | [obra/superpowers](https://github.com/obra/superpowers) | software development: planning features, implementing changes, debugging failures, reviewing code, testing, and finishing branches |
 | `visual-explainer` | core | 1 | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | HTML visual explanations: diagrams, diff and plan reviews, slides, recaps |
 | `android-skills` | gateway | 36 | [android/skills](https://github.com/android/skills) | Android app development: Jetpack Compose, navigation, AGP 9 and Play Billing upgrades, Wear OS, TV, XR, Glance widgets, performance and ANR fixes, R8, and Android security |
 | `anthropic` | gateway | 20 | [anthropics/skills](https://github.com/anthropics/skills) | Office files (Word, Excel, PowerPoint, PDF), MCP servers, Claude API, generative art |
-| `caveman` | gateway | 22 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | terse caveman-style replies, commits and reviews |
 | `design-taste-frontend` | gateway | 1 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | frontend design with taste (anti-slop websites) |
 | `ditto` | gateway | 1 | local | cloning an Android app by reverse engineering |
 | `dms-plugin-maker` | gateway | 1 | local | DankMaterialShell (DMS) plugins |

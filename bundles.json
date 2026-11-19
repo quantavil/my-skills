@@ -11,10 +11,10 @@
     "opencode"
   ],
   "bundles": {
-    "superpowers": {
-      "repo": "obra/superpowers",
+    "egm": {
+      "repo": "google/elephant-goldfish-model",
       "tier": "core",
-      "summary": "software development: planning features, implementing changes, debugging failures, reviewing code, testing, and finishing branches"
+      "summary": "specifications and design reviews with the Elephant-Goldfish Model: brainstorming, drafting, multi-agent reviews, drift reporting, and iterative refinement"
     },
     "anthropic": {
       "repo": "anthropics/skills",
@@ -45,11 +45,6 @@
       "repo": "GoogleChrome/modern-web-guidance",
       "tier": "core",
       "summary": "modern web platform best practices: HTML/CSS, UI components, accessibility, CWV, and Chrome extensions"
-    },
-    "caveman": {
-      "repo": "JuliusBrussee/caveman",
-      "tier": "gateway",
-      "summary": "terse caveman-style replies, commits and reviews"
     },
     "design-taste-frontend": {
       "repo": "Leonxlnx/taste-skill",
