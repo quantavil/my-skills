@@ -13,7 +13,6 @@ Analysis and experiments use plain CLIs: `apktool`, `adb`, `sqlite3`, Python `ui
 
 While building the clone (step 5), use two MCP servers when the client has them:
 - **dart** (`dart mcp-server`): analyze, hot reload/restart, widget inspector and runtime errors for a Flutter clone. Its roots are the session's folders, so open the session in the clone folder.
-- **codebase-memory**: index the clone once (`index_repository`), then `search_graph`/`trace_path` to find where a rule or screen lives before changing it.
 
 Never wrap the analysis tools above in an MCP.
 
