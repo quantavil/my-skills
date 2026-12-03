@@ -8,6 +8,8 @@ export interface Bundle {
   /** owner/repo on GitHub, or a git URL or path. Absent: a local bundle in skills/<name>. */
   repo?: string;
   tier: Tier;
+  /** True for private upstream repos skipped by `--public` (e.g. unauthenticated CI). */
+  private?: boolean;
   /** What the bundle is for. Router description of multi-skill bundles; find-skill line for gateway ones. */
   summary: string;
 }
@@ -61,11 +63,12 @@ export function validateConfig(raw: any): Config {
     if (!SLUG.test(name)) bad(`${name}: names use lowercase letters, digits and hyphens`);
     if (name === FINDER) bad(`${name} is reserved for the generated gateway router`);
     if (!b || typeof b !== 'object') bad(`${name}: expected an object`);
-    for (const key of Object.keys(b)) if (!['repo', 'tier', 'summary'].includes(key)) bad(`${name}: unknown field ${key}`);
+    for (const key of Object.keys(b)) if (!['repo', 'tier', 'private', 'summary'].includes(key)) bad(`${name}: unknown field ${key}`);
     if (b.repo !== undefined && (typeof b.repo !== 'string' || !b.repo)) bad(`${name}: repo must be a non-empty string`);
     if (b.tier !== 'core' && b.tier !== 'gateway') bad(`${name}: tier must be core or gateway`);
+    if (b.private !== undefined && typeof b.private !== 'boolean') bad(`${name}: private must be a boolean`);
     if (typeof b.summary !== 'string' || !b.summary.trim()) bad(`${name}: summary is required`);
-    bundles[name] = { ...(b.repo ? { repo: b.repo } : {}), tier: b.tier, summary: b.summary.trim() };
+    bundles[name] = { ...(b.repo ? { repo: b.repo } : {}), tier: b.tier, ...(b.private ? { private: true } : {}), summary: b.summary.trim() };
   }
   return { targets, bundles };
 }

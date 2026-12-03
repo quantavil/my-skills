@@ -10,26 +10,28 @@ import { bundleTable, renderReadme } from './lib/readme';
 const HELP = `my-skills: one skill library for every local agent
 
   ./run.sh                  build routers, find-skill and the README table (default)
-  ./run.sh sync [bundle..]  re-download upstream bundles (all by default), then build
+  ./run.sh sync [--public] [bundle..]  re-download upstream bundles (all by default), then build
   ./run.sh deploy [--dry-run]   build, then link core bundles and find-skill into each target
-  ./run.sh check            bundles.json valid, vendor/ complete, build and README current
+  ./run.sh check [--public] bundles.json valid, vendor/ complete, build and README current
   ./run.sh list             bundles with tier and skill count
 
 Add or remove a bundle, or change its tier, by editing bundles.json, then run sync (new upstream) or deploy.`;
 
-export function runBuild(repo: Repo): void {
+export function runBuild(repo: Repo, options: { skipMissingPrivate?: boolean } = {}): void {
   const config = readConfig(repo);
-  build(repo, config);
+  build(repo, config, repo.buildDir, options);
   const readme = fs.readFileSync(repo.readmePath, 'utf8');
-  const next = renderReadme(readme, bundleTable(repo, config));
+  const next = renderReadme(readme, bundleTable(repo, config, readme, options.skipMissingPrivate));
   if (next !== readme) fs.writeFileSync(repo.readmePath, next);
 }
 
 /** Sync upstream bundles in parallel and delete vendor folders no bundle uses any more. */
-export async function runSync(repo: Repo, only: string[]): Promise<void> {
+export async function runSync(repo: Repo, only: string[], options: { skipPrivate?: boolean } = {}): Promise<void> {
   const config = readConfig(repo);
   for (const n of only) if (!config.bundles[n]?.repo) throw new Error(`${n} is not an upstream bundle in bundles.json`);
-  const picked = Object.entries(config.bundles).filter(([name, b]) => b.repo && (!only.length || only.includes(name)));
+  const picked = Object.entries(config.bundles).filter(
+    ([name, b]) => b.repo && (only.length ? only.includes(name) : !(options.skipPrivate && b.private)),
+  );
   const results = await Promise.allSettled(picked.map(([name, b]) => syncBundle(repo, name, b)));
   const failed: string[] = [];
   results.forEach((r, i) => {
@@ -45,23 +47,24 @@ export async function runSync(repo: Repo, only: string[]): Promise<void> {
       console.log(`- removed vendor/${dir} (not in bundles.json)`);
     }
   }
-  runBuild(repo);
+  runBuild(repo, { skipMissingPrivate: options.skipPrivate });
 }
 
 /** Problems a fresh build or sync would fix. Read-only: builds into a temporary folder. */
-export function runCheck(repo: Repo): string[] {
+export function runCheck(repo: Repo, options: { skipPrivate?: boolean } = {}): string[] {
   const config = readConfig(repo);
   const problems: string[] = [];
   const vendored = fs.existsSync(repo.vendorDir) ? fs.readdirSync(repo.vendorDir) : [];
   for (const dir of vendored) if (!config.bundles[dir]?.repo) problems.push(`vendor/${dir} is not in bundles.json (run sync)`);
   for (const [name, b] of Object.entries(config.bundles)) {
+    if (options.skipPrivate && b.private) continue;
     if (bundleSkills(bundleDir(repo, name, b)).length === 0) problems.push(`${name}: no skills on disk${b.repo ? ' (run sync)' : ''}`);
   }
   if (problems.length) return problems;
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'my-skills-check-'));
   try {
-    build(repo, config, tmp);
+    build(repo, config, tmp, { skipMissingPrivate: options.skipPrivate });
     if (treeHash(tmp) !== treeHash(repo.buildDir)) problems.push('.build/ is stale (run ./run.sh)');
   } catch (err) {
     problems.push((err as Error).message);
@@ -69,18 +72,22 @@ export function runCheck(repo: Repo): string[] {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
   const readme = fs.readFileSync(repo.readmePath, 'utf8');
-  if (!problems.length && renderReadme(readme, bundleTable(repo, config)) !== readme) problems.push('README.md table is stale (run ./run.sh)');
+  if (!problems.length && renderReadme(readme, bundleTable(repo, config, readme, options.skipPrivate)) !== readme) {
+    problems.push('README.md table is stale (run ./run.sh)');
+  }
   return problems;
 }
 
 async function main(args: string[]): Promise<void> {
   const repo = repoAt(import.meta.dir);
   const [cmd = 'build', ...rest] = args;
+  const skipPrivate = rest.includes('--public');
+  const names = rest.filter((a) => !a.startsWith('-'));
   switch (cmd) {
     case 'build':
-      return runBuild(repo);
+      return runBuild(repo, { skipMissingPrivate: skipPrivate });
     case 'sync':
-      return runSync(repo, rest);
+      return runSync(repo, names, { skipPrivate });
     case 'deploy': {
       const dryRun = rest.includes('--dry-run');
       if (!dryRun) runBuild(repo);
@@ -89,7 +96,7 @@ async function main(args: string[]): Promise<void> {
       return;
     }
     case 'check': {
-      const problems = runCheck(repo);
+      const problems = runCheck(repo, { skipPrivate });
       for (const p of problems) console.error(`✗ ${p}`);
       if (problems.length) process.exit(1);
       return console.log('✓ bundles, build and README are current');

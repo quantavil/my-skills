@@ -28,11 +28,11 @@ jobs:
       - name: Unit tests
         run: bun run test
 
-      - name: Sync every bundle from upstream and build
-        run: ./run.sh sync
+      - name: Sync every public bundle from upstream and build
+        run: ./run.sh sync --public
 
-      - name: Check bundles, build and README
-        run: bun run check
+      - name: Check public bundles, build and README
+        run: ./run.sh check --public
 
   fact-check:
     name: Fact-check helpers

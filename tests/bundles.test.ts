@@ -114,6 +114,22 @@ test('config rejects unknown fields, bad tiers, missing summaries and the reserv
   const one = (b: object) => () => validateConfig({ bundles: { a: { tier: 'core', summary: 's', ...b } } });
   expect(one({ extra: 1 })).toThrow('unknown field');
   expect(one({ tier: 'x' })).toThrow('tier must be');
+  expect(one({ private: 'yes' })).toThrow('private must be');
   expect(one({ summary: ' ' })).toThrow('summary is required');
   expect(() => validateConfig({ bundles: { [FINDER]: { tier: 'core', summary: 's' } } })).toThrow('reserved');
+});
+
+test('--public sync and check skip missing private upstream bundles while keeping README counts', async () => {
+  writeConfig({
+    kit: { repo: path.join(up, 'kit'), tier: 'core', summary: 'kit work' },
+    secret: { repo: 'quantavil/nonexistent-private-repo', tier: 'core', private: true, summary: 'private' },
+    mine: { tier: 'gateway', summary: 'my work' },
+  });
+  fs.writeFileSync(
+    repo.readmePath,
+    '# t\n\n<!-- bundles:start -->\n| `secret` | core | 1 | [quantavil/nonexistent-private-repo](https://github.com/quantavil/nonexistent-private-repo) | private |\n<!-- bundles:end -->\n',
+  );
+  await runSync(repo, [], { skipPrivate: true });
+  expect(runCheck(repo, { skipPrivate: true })).toEqual([]);
+  expect(fs.readFileSync(repo.readmePath, 'utf8')).toContain('| `secret` | core | 1 |');
 });

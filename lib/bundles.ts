@@ -134,7 +134,7 @@ export function entryDir(repo: Repo, name: string, b: Bundle): string {
 }
 
 /** Write routers for multi-skill bundles and find-skill for the gateway tier into outDir. */
-export function build(repo: Repo, config: Config, outDir = repo.buildDir): void {
+export function build(repo: Repo, config: Config, outDir = repo.buildDir, options: { skipMissingPrivate?: boolean } = {}): void {
   fs.rmSync(outDir, { recursive: true, force: true });
   fs.mkdirSync(outDir, { recursive: true });
   const gateway: string[] = [];
@@ -142,7 +142,10 @@ export function build(repo: Repo, config: Config, outDir = repo.buildDir): void 
   for (const [name, b] of Object.entries(config.bundles)) {
     const dir = bundleDir(repo, name, b);
     const skills = bundleSkills(dir);
-    if (skills.length === 0) throw new Error(`${name}: no skills in ${path.relative(repo.root, dir)}${b.repo ? ' (run ./run.sh sync)' : ''}`);
+    if (skills.length === 0) {
+      if (options.skipMissingPrivate && b.private) continue;
+      throw new Error(`${name}: no skills in ${path.relative(repo.root, dir)}${b.repo ? ' (run ./run.sh sync)' : ''}`);
+    }
     if (skills.length === 1 && skills[0]!.name !== name) {
       throw new Error(`${name}: its SKILL.md is named "${skills[0]!.name}"; rename the bundle to match`);
     }

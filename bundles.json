@@ -49,6 +49,7 @@
     "impexcube-assistant": {
       "repo": "quantavil/impexcube-assistant",
       "tier": "core",
+      "private": true,
       "summary": "operate ImpexCube export customs over HTTP (create/fill jobs, eSANCHIT supporting docs, SB filing)"
     },
     "design-taste-frontend": {
