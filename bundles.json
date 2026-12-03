@@ -46,6 +46,11 @@
       "tier": "core",
       "summary": "modern web platform best practices: HTML/CSS, UI components, accessibility, CWV, and Chrome extensions"
     },
+    "impexcube-assistant": {
+      "repo": "quantavil/impexcube-assistant",
+      "tier": "core",
+      "summary": "operate ImpexCube export customs over HTTP (create/fill jobs, eSANCHIT supporting docs, SB filing)"
+    },
     "design-taste-frontend": {
       "repo": "Leonxlnx/taste-skill",
       "tier": "gateway",

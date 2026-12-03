@@ -23,6 +23,7 @@ To add, remove or retier a bundle, edit `bundles.json`, then run `sync` (for a n
 | `egm` | core | 8 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | specifications and design reviews with the Elephant-Goldfish Model: brainstorming, drafting, multi-agent reviews, drift reporting, and iterative refinement |
 | `humanizer` | core | 1 | [blader/humanizer](https://github.com/blader/humanizer) | rewriting AI-sounding prose |
 | `i-have-adhd` | core | 1 | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | ADHD-friendly output mode (/i-have-adhd) |
+| `impexcube-assistant` | core | 1 | [quantavil/impexcube-assistant](https://github.com/quantavil/impexcube-assistant) | operate ImpexCube export customs over HTTP (create/fill jobs, eSANCHIT supporting docs, SB filing) |
 | `modern-web-guidance` | core | 2 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern web platform best practices: HTML/CSS, UI components, accessibility, CWV, and Chrome extensions |
 | `visual-explainer` | core | 1 | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | HTML visual explanations: diagrams, diff and plan reviews, slides, recaps |
 | `android-skills` | gateway | 36 | [android/skills](https://github.com/android/skills) | Android app development: Jetpack Compose, navigation, AGP 9 and Play Billing upgrades, Wear OS, TV, XR, Glance widgets, performance and ANR fixes, R8, and Android security |
