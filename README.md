@@ -26,7 +26,7 @@ To add, remove or retier a bundle, edit `bundles.json`, then run `sync` (for a n
 | `impexcube-assistant` | core | 1 | [quantavil/impexcube-assistant](https://github.com/quantavil/impexcube-assistant) | operate ImpexCube export customs over HTTP (create/fill jobs, eSANCHIT supporting docs, SB filing) |
 | `modern-web-guidance` | core | 2 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern web platform best practices: HTML/CSS, UI components, accessibility, CWV, and Chrome extensions |
 | `visual-explainer` | core | 1 | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | HTML visual explanations: diagrams, diff and plan reviews, slides, recaps |
-| `android-skills` | gateway | 42 | [android/skills](https://github.com/android/skills) | Android app development: Jetpack Compose, navigation, AGP 9 and Play Billing upgrades, Wear OS, TV, XR, Glance widgets, performance and ANR fixes, R8, and Android security |
+| `android-skills` | gateway | 44 | [android/skills](https://github.com/android/skills) | Android app development: Jetpack Compose, navigation, AGP 9 and Play Billing upgrades, Wear OS, TV, XR, Glance widgets, performance and ANR fixes, R8, and Android security |
 | `anthropic` | gateway | 20 | [anthropics/skills](https://github.com/anthropics/skills) | Office files (Word, Excel, PowerPoint, PDF), MCP servers, Claude API, generative art |
 | `design-taste-frontend` | gateway | 1 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | frontend design with taste (anti-slop websites) |
 | `ditto` | gateway | 1 | local | cloning an Android app by reverse engineering |
